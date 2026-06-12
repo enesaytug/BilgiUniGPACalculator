@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilgi Üniversitesi Not Ortalaması Hesaplama</title>
+    <meta name="description" content="İstanbul Bilgi Üniversitesi öğrencileri için güncel harf notu katsayıları ile dönem ve genel not ortalaması (GPA) hesaplama aracı.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/tr/1/14/%C4%B0stanbul_Bilgi_%C3%9Cniversitesi_logosu.png" alt="İstanbul Bilgi Üniversitesi Logosu" class="logo">
+            </div>
+            <h1>Not Ortalaması Hesaplama</h1>
+            <p>Bilgi Üniversitesi harf notu sistemine (4.00 üzerinden) göre GPA hesaplayıcı</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Settings / Previous GPA -->
+            <section class="card cumulative-section">
+                <h2>Genel Ortalamaya Ekle (Opsiyonel)</h2>
+                <div class="input-group-row">
+                    <div class="input-group">
+                        <label for="prev-credits">Mevcut Toplam Kredi</label>
+                        <input type="number" id="prev-credits" min="0" step="1" placeholder="Örn: 90">
+                    </div>
+                    <div class="input-group">
+                        <label for="prev-gpa">Mevcut GNO (GPA)</label>
+                        <input type="number" id="prev-gpa" min="0" max="4.00" step="0.01" placeholder="Örn: 3.20">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Courses List -->
+            <section class="card courses-section">
+                <div class="courses-header">
+                    <h2>Dönem Dersleri</h2>
+                    <button id="add-course-btn" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Ders Ekle
+                    </button>
+                </div>
+                
+                <div class="table-header">
+                    <div class="col-name">Ders Adı (İsteğe bağlı)</div>
+                    <div class="col-credits">Kredi / AKTS</div>
+                    <div class="col-grade">Harf Notu</div>
+                    <div class="col-actions"></div>
+                </div>
+
+                <div id="course-list" class="course-list">
+                    <!-- Course items will be injected here via JS -->
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-container">
+                <div class="result-card term-result">
+                    <h3>Dönem Ortalaması (DNO)</h3>
+                    <div class="gpa-value" id="term-gpa">0.00</div>
+                    <div class="credits-info">Toplam Kredi: <span id="term-credits">0</span></div>
+                </div>
+                
+                <div class="result-card cumulative-result">
+                    <h3>Genel Ortalama (GNO)</h3>
+                    <div class="gpa-value" id="cumulative-gpa">0.00</div>
+                    <div class="credits-info">Toplam Kredi: <span id="total-credits">0</span></div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>Bu araç gayriresmidir. Resmi sonuçlar için lütfen SIS üzerinden transkriptinizi kontrol edin.</p>
+        </footer>
+    </div>
+
+    <!-- Templates -->
+    <template id="course-row-template">
+        <div class="course-row">
+            <div class="col-name">
+                <input type="text" class="course-name" placeholder="Ders 1" aria-label="Ders Adı">
+            </div>
+            <div class="col-credits">
+                <input type="number" class="course-credits" min="1" max="30" step="1" value="3" aria-label="Kredi">
+            </div>
+            <div class="col-grade">
+                <select class="course-grade" aria-label="Harf Notu">
+                    <option value="" disabled selected>Not Seçin</option>
+                    <option value="4.00">A (4.00)</option>
+                    <option value="3.70">A- (3.70)</option>
+                    <option value="3.30">B+ (3.30)</option>
+                    <option value="3.00">B (3.00)</option>
+                    <option value="2.70">B- (2.70)</option>
+                    <option value="2.30">C+ (2.30)</option>
+                    <option value="2.00">C (2.00)</option>
+                    <option value="1.70">C- (1.70)</option>
+                    <option value="1.30">D+ (1.30)</option>
+                    <option value="1.00">D (1.00)</option>
+                    <option value="0.00">F (0.00)</option>
+                </select>
+            </div>
+            <div class="col-actions">
+                <button class="btn-icon btn-remove" aria-label="Dersi Sil" title="Dersi Sil">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
